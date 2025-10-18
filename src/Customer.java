@@ -34,6 +34,14 @@ public class Customer {
         return accounts;
     }
 
+    public void unblock() {
+        this.failedAttempts = 0;
+        this.blocked = false;
+    }
+    public void resetFailedAttempts() {
+        this.failedAttempts = 0;
+    }
+
     public boolean authenticate(String pin) throws AccountBlockedException {
         if (blocked) throw new AccountBlockedException("Account is blocked due to multiple failed attempts.");
         if (this.pin.equals(pin)) {
